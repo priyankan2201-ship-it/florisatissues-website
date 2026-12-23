@@ -1,0 +1,18 @@
+# Send florisatissues.in and www to https://florisatissues.com (Apache / LiteSpeed hosting)
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^florisatissues\.com$ [NC]
+RewriteRule ^(.*)$ https://florisatissues.com/$1 [R=301,L]
+
+# Speed: compress text files, and let returning visitors reuse images, video and PDF
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/xml
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpg|png|mp4|pdf)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
